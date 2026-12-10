@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "画面やパソコンのスリープを防ぎます。ボタン1つ、2つのレベル、トラッキングなし。"
+  },
+  "tagline": {
+    "message": "スリープさせない"
+  },
+  "stateOff": {
+    "message": "オフ"
+  },
+  "stateOn": {
+    "message": "スリープ防止中"
+  },
+  "hintOff": {
+    "message": "ボタンを押して開始"
+  },
+  "hintOnForever": {
+    "message": "オフにするまで続きます"
+  },
+  "hintOnTimed": {
+    "message": "時間が経つと自動で解除されます"
+  },
+  "labelActive": {
+    "message": "経過"
+  },
+  "labelRemaining": {
+    "message": "残り"
+  },
+  "levelsTitle": {
+    "message": "何をスリープさせないか"
+  },
+  "levelDisplay": {
+    "message": "画面とパソコン"
+  },
+  "levelSystem": {
+    "message": "パソコンのみ"
+  },
+  "levelDisplayDesc": {
+    "message": "画面は点いたままで、何もスリープしません。閲覧・プレゼン・進捗の確認に。"
+  },
+  "levelSystemDesc": {
+    "message": "画面は消えてもパソコンは動き続けます。レンダリング・書き出し・長時間のアップロードに。"
+  },
+  "durTitle": {
+    "message": "どのくらいの時間"
+  },
+  "durNone": {
+    "message": "無制限"
+  },
+  "dur30": {
+    "message": "30分"
+  },
+  "dur60": {
+    "message": "1時間"
+  },
+  "dur120": {
+    "message": "2時間"
+  },
+  "dur240": {
+    "message": "4時間"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "doneHint": {
+    "message": "時間になりました。電源設定は通常に戻りました。"
+  },
+  "lidNote": {
+    "message": "ノートパソコンのふたを閉じるとスリープします。これは Chrome の制限で、Awake の問題ではありません。"
+  },
+  "btnStart": {
+    "message": "開始"
+  },
+  "btnStop": {
+    "message": "停止"
+  },
+  "custom": {
+    "message": "指定"
+  },
+  "unitMin": {
+    "message": "分"
+  }
+}

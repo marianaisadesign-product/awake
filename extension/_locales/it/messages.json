@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Evita che lo schermo o il computer vadano in sospensione. Un pulsante, due livelli, senza tracciamento."
+  },
+  "tagline": {
+    "message": "tienilo sveglio"
+  },
+  "stateOff": {
+    "message": "Non protetto"
+  },
+  "stateOn": {
+    "message": "Sveglio"
+  },
+  "hintOff": {
+    "message": "Premi il pulsante per iniziare"
+  },
+  "hintOnForever": {
+    "message": "Resta attivo finché non lo spegni"
+  },
+  "hintOnTimed": {
+    "message": "Si disattiva da solo allo scadere del tempo"
+  },
+  "labelActive": {
+    "message": "attivo"
+  },
+  "labelRemaining": {
+    "message": "rimanente"
+  },
+  "levelsTitle": {
+    "message": "Cosa tenere sveglio"
+  },
+  "levelDisplay": {
+    "message": "Schermo + computer"
+  },
+  "levelSystem": {
+    "message": "Solo il computer"
+  },
+  "levelDisplayDesc": {
+    "message": "Lo schermo resta acceso e nulla va in sospensione. Per leggere, presentare o seguire una barra di avanzamento."
+  },
+  "levelSystemDesc": {
+    "message": "Lo schermo può spegnersi mentre il computer continua a lavorare. Per render, esportazioni e caricamenti lunghi."
+  },
+  "durTitle": {
+    "message": "Per quanto tempo"
+  },
+  "durNone": {
+    "message": "Senza limite"
+  },
+  "dur30": {
+    "message": "30 min"
+  },
+  "dur60": {
+    "message": "1 h"
+  },
+  "dur120": {
+    "message": "2 h"
+  },
+  "dur240": {
+    "message": "4 h"
+  },
+  "done": {
+    "message": "Fatto"
+  },
+  "doneHint": {
+    "message": "Il tempo è scaduto. Le impostazioni di energia sono tornate normali."
+  },
+  "lidNote": {
+    "message": "Chiudere il coperchio del portatile sospende comunque il computer — è un limite di Chrome, non di Awake."
+  },
+  "btnStart": {
+    "message": "Avvia"
+  },
+  "btnStop": {
+    "message": "Ferma"
+  },
+  "custom": {
+    "message": "Altro"
+  },
+  "unitMin": {
+    "message": "min"
+  }
+}

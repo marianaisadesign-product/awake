@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Evita que s'adormi la pantalla o l'ordinador. Un botó, dos nivells d'energia, sense seguiment."
+  },
+  "tagline": {
+    "message": "que no s'adormi"
+  },
+  "stateOff": {
+    "message": "Sense protegir"
+  },
+  "stateOn": {
+    "message": "Despert"
+  },
+  "hintOff": {
+    "message": "Prem el botó per començar"
+  },
+  "hintOnForever": {
+    "message": "Continuarà així fins que el desactivis"
+  },
+  "hintOnTimed": {
+    "message": "Es desactiva sol quan s'acabi el temps"
+  },
+  "labelActive": {
+    "message": "actiu"
+  },
+  "labelRemaining": {
+    "message": "restant"
+  },
+  "levelsTitle": {
+    "message": "Què vols mantenir despert"
+  },
+  "levelDisplay": {
+    "message": "Pantalla + ordinador"
+  },
+  "levelSystem": {
+    "message": "Només l'ordinador"
+  },
+  "levelDisplayDesc": {
+    "message": "La pantalla es manté encesa i res no s'adorm. Per llegir, presentar o mirar una barra de progrés."
+  },
+  "levelSystemDesc": {
+    "message": "La pantalla es pot apagar i l'ordinador continua treballant. Per renders, exportacions i pujades llargues."
+  },
+  "durTitle": {
+    "message": "Durant quant de temps"
+  },
+  "durNone": {
+    "message": "Sense límit"
+  },
+  "dur30": {
+    "message": "30 min"
+  },
+  "dur60": {
+    "message": "1 h"
+  },
+  "dur120": {
+    "message": "2 h"
+  },
+  "dur240": {
+    "message": "4 h"
+  },
+  "done": {
+    "message": "Fet"
+  },
+  "doneHint": {
+    "message": "S'ha acabat el temps. L'energia ha tornat a la configuració normal."
+  },
+  "lidNote": {
+    "message": "Tancar la tapa del portàtil suspèn l'ordinador igualment — aquest límit és de Chrome, no d'Awake."
+  },
+  "btnStart": {
+    "message": "Inicia"
+  },
+  "btnStop": {
+    "message": "Atura"
+  },
+  "custom": {
+    "message": "Altre"
+  },
+  "unitMin": {
+    "message": "min"
+  }
+}

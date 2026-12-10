@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Awake</title>
+<style>
+:root{--ink:#000;--paper:#fff;--hair:#ececec;--mid:#9a9a9a;--label:#8e8e8e;--body:#767676;--steel:#a9adb1}
+*{box-sizing:border-box;margin:0}
+body{width:328px;background:var(--paper);color:var(--ink);
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,system-ui,sans-serif;
+-webkit-font-smoothing:antialiased;font-size:13px;padding:16px 24px 18px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{display:flex;justify-content:space-between;align-items:baseline}
+.mark{font-size:14px;font-weight:600;letter-spacing:-.02em}
+.tag{font-size:10.5px;color:var(--mid)}
+
+.ring{position:relative;width:196px;height:196px;margin:12px auto 0}
+.ring svg{width:196px;height:196px;display:block}
+#arc{transition:stroke-dashoffset .5s linear}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:32px;font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.cap{margin-top:8px;font-size:9px;letter-spacing:.17em;color:var(--label);text-align:center;padding:0 14px}
+
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:3px;margin-top:16px}
+.dur{font-size:12px;color:var(--mid);padding:4px 0;border-bottom:2px solid transparent;transition:color .2s}
+.dur:hover{color:var(--ink)}
+.dur[aria-checked="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.hair{height:1px;background:var(--hair);margin-top:1px}
+
+.custom{display:none;justify-content:center;align-items:baseline;gap:7px;margin-top:12px}
+.custom.show{display:flex}
+.custom input{width:58px;border:0;border-bottom:1px solid var(--ink);background:none;padding:3px 0;
+font:inherit;font-size:16px;font-weight:300;text-align:center;font-variant-numeric:tabular-nums}
+.custom input:focus{outline:none}
+.custom label{font-size:11px;color:var(--label)}
+
+.glabel{margin-top:16px;font-size:9px;letter-spacing:.18em;color:var(--label)}
+.levels{display:flex;align-items:baseline;gap:14px;margin-top:6px}
+.lvl{font-size:12.5px;color:var(--mid);padding:3px 0;border-bottom:2px solid transparent;transition:color .2s}
+.lvl:hover{color:var(--ink)}
+.lvl[aria-checked="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.desc{margin-top:8px;font-size:11px;line-height:1.55;color:var(--body);min-height:34px}
+
+.goWrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
+#go{width:96px;height:96px;border-radius:50%;border:1px solid var(--steel);
+font-size:11px;font-weight:600;letter-spacing:.13em;color:var(--ink);
+background:radial-gradient(circle at 36% 28%,#ffffff,#e3e5e7 44%,#b4b8bc 78%,#8c9095);
+box-shadow:0 9px 20px -10px rgba(0,0,0,.45),inset 0 1.5px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.12);
+transition:transform .12s ease,box-shadow .12s ease}
+#go:active{transform:translateY(2px);box-shadow:0 4px 10px -8px rgba(0,0,0,.5),inset 0 1.5px 0 #fff,inset 0 -2px 6px rgba(0,0,0,.2)}
+#go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sub{font-size:9.5px;letter-spacing:.09em;color:#a6a6a6}
+
+.note{margin-top:16px;border-top:1px solid var(--hair);padding-top:12px;font-size:10px;line-height:1.6;color:var(--body)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark">Awake</div>
+  <div class="tag" data-i18n="tagline"></div>
+</header>
+
+<div class="ring">
+  <svg viewBox="0 0 324 324" aria-hidden="true">
+    <circle cx="162" cy="162" r="151" fill="none" stroke="#ececec" stroke-width="3"></circle>
+    <circle id="arc" cx="162" cy="162" r="151" fill="none" stroke="#000" stroke-width="3"
+            stroke-dasharray="948.8" stroke-dashoffset="948.8" transform="rotate(-90 162 162)"></circle>
+    <g stroke="#000" stroke-width="2.5">
+      <line x1="162" y1="3" x2="162" y2="21"></line><line x1="162" y1="303" x2="162" y2="321"></line>
+      <line x1="3" y1="162" x2="21" y2="162"></line><line x1="303" y1="162" x2="321" y2="162"></line>
+    </g>
+    <circle cx="162" cy="11" r="6" fill="#000"></circle>
+  </svg>
+  <div class="center">
+    <div class="big" id="big">0:00</div>
+    <div class="cap" id="cap"></div>
+  </div>
+</div>
+
+<div class="row" id="durs" role="radiogroup">
+  <button class="dur" role="radio" data-min="0">&#8734;</button>
+  <button class="dur" role="radio" data-min="30" data-i18n="dur30"></button>
+  <button class="dur" role="radio" data-min="60" data-i18n="dur60"></button>
+  <button class="dur" role="radio" data-min="120" data-i18n="dur120"></button>
+  <button class="dur" role="radio" data-min="240" data-i18n="dur240"></button>
+  <button class="dur" role="radio" data-min="-1" data-i18n="custom"></button>
+</div>
+<div class="hair"></div>
+
+<div class="custom" id="customWrap">
+  <input type="number" id="customMin" min="1" max="1440" step="5" value="90" aria-label="min">
+  <label for="customMin" data-i18n="unitMin"></label>
+</div>
+
+<div class="glabel" data-i18n="levelsTitle"></div>
+<div class="levels" id="levels" role="radiogroup">
+  <button class="lvl" role="radio" data-level="display" data-i18n="levelDisplay"></button>
+  <button class="lvl" role="radio" data-level="system" data-i18n="levelSystem"></button>
+</div>
+<div class="desc" id="levelDesc"></div>
+
+<div class="goWrap">
+  <button id="go"></button>
+  <div class="sub" id="sub"></div>
+</div>
+
+<div class="note" data-i18n="lidNote"></div>
+
+<script src="popup.js"></script>
+</body>
+</html>

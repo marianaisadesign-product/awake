@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "防止屏幕或电脑进入睡眠。一个开关，两种级别，不收集任何数据。"
+  },
+  "tagline": {
+    "message": "别让它睡着"
+  },
+  "stateOff": {
+    "message": "未启用"
+  },
+  "stateOn": {
+    "message": "保持唤醒"
+  },
+  "hintOff": {
+    "message": "点击按钮开始"
+  },
+  "hintOnForever": {
+    "message": "会一直保持，直到你关闭"
+  },
+  "hintOnTimed": {
+    "message": "时间到后自动关闭"
+  },
+  "labelActive": {
+    "message": "已运行"
+  },
+  "labelRemaining": {
+    "message": "剩余"
+  },
+  "levelsTitle": {
+    "message": "保持什么处于唤醒状态"
+  },
+  "levelDisplay": {
+    "message": "屏幕和电脑"
+  },
+  "levelSystem": {
+    "message": "仅电脑"
+  },
+  "levelDisplayDesc": {
+    "message": "屏幕保持点亮，任何部分都不会睡眠。适合阅读、演示或盯着进度条。"
+  },
+  "levelSystemDesc": {
+    "message": "屏幕可以关闭，电脑继续工作。适合渲染、导出和长时间上传。"
+  },
+  "durTitle": {
+    "message": "持续多久"
+  },
+  "durNone": {
+    "message": "不限时"
+  },
+  "dur30": {
+    "message": "30 分钟"
+  },
+  "dur60": {
+    "message": "1 小时"
+  },
+  "dur120": {
+    "message": "2 小时"
+  },
+  "dur240": {
+    "message": "4 小时"
+  },
+  "done": {
+    "message": "已完成"
+  },
+  "doneHint": {
+    "message": "时间已到，电源设置已恢复正常。"
+  },
+  "lidNote": {
+    "message": "合上笔记本盖子仍然会让电脑睡眠 — 这是 Chrome 的限制，不是 Awake 的问题。"
+  },
+  "btnStart": {
+    "message": "开始"
+  },
+  "btnStop": {
+    "message": "停止"
+  },
+  "custom": {
+    "message": "自定义"
+  },
+  "unitMin": {
+    "message": "分钟"
+  }
+}

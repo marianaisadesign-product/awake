@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awake</title>
+<meta name="claude:search" content="Awake is a one-page web tool that stops the screen from dimming or locking. A thin black ring on white shows the time remaining, with a duration picker (no limit, 30 min, 1 h, 2 h, 4 h or a custom value) and one large brushed-silver round button that reads Start and becomes Stop. Minimal Braun-style black and white design, twelve languages, no sign-up and no install.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--paper:#fff;--hair:#ececec;--mid:#9a9a9a;--label:#8e8e8e;--body:#767676;--steel:#a9adb1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:Inter,Helvetica,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--hair)}
+a:hover{color:var(--ink)}
+.wrap{width:100%;max-width:440px;margin:0 auto;padding:0 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:baseline;padding-top:40px}
+.mark{font-size:15px;font-weight:600;letter-spacing:-.02em}
+#lang{appearance:none;border:0;border-bottom:1px solid var(--hair);background:none;padding:3px 2px;
+font:inherit;font-size:12px;color:var(--mid);cursor:pointer;text-align:right}
+#lang:hover{color:var(--ink)}
+#lang:focus{outline:none;border-bottom-color:var(--ink)}
+</style>
+<div class="wrap">
+  <header>
+    <div class="mark">Awake</div>
+    <select id="lang" aria-label="Language"></select>
+  </header>
+</div>
+
+<style>
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:34px 0 8px}
+.ring{position:relative;width:min(324px,74vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;display:block}
+#arc{transition:stroke-dashoffset .5s linear}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:clamp(40px,13vw,56px);font-weight:300;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.cap{margin-top:12px;font-size:11px;letter-spacing:.17em;color:var(--label);text-align:center;padding:0 18px}
+</style>
+<main>
+  <div class="ring">
+    <svg viewBox="0 0 324 324" aria-hidden="true">
+      <circle cx="162" cy="162" r="151" fill="none" stroke="#ececec" stroke-width="2"></circle>
+      <circle id="arc" cx="162" cy="162" r="151" fill="none" stroke="#000" stroke-width="2"
+              stroke-dasharray="948.8" stroke-dashoffset="948.8" transform="rotate(-90 162 162)"></circle>
+      <g stroke="#000" stroke-width="1.5">
+        <line x1="162" y1="4" x2="162" y2="20"></line><line x1="162" y1="304" x2="162" y2="320"></line>
+        <line x1="4" y1="162" x2="20" y2="162"></line><line x1="304" y1="162" x2="320" y2="162"></line>
+      </g>
+      <circle cx="162" cy="11" r="4.5" fill="#000"></circle>
+    </svg>
+    <div class="center">
+      <div class="big" id="big">0:00</div>
+      <div class="cap" id="cap"></div>
+    </div>
+  </div>
+</main>
+
+<style>
+.durs{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.dur{font-size:13px;color:var(--mid);padding:5px 0;border-bottom:2px solid transparent;transition:color .2s}
+.dur:hover{color:var(--ink)}
+.dur[aria-checked="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.hair{height:1px;background:var(--hair);margin-top:1px}
+.custom{display:none;justify-content:center;align-items:baseline;gap:9px;margin-top:16px}
+.custom.show{display:flex}
+.custom input{width:72px;border:0;border-bottom:1px solid var(--ink);background:none;padding:4px 0;
+font:inherit;font-size:19px;font-weight:300;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.custom input:focus{outline:none}
+.custom label{font-size:12px;color:var(--label)}
+.hint{margin-top:16px;font-size:12.5px;line-height:1.55;color:var(--body);text-align:center;min-height:38px}
+.goWrap{display:flex;flex-direction:column;align-items:center;gap:13px;margin-top:4px}
+#go{width:128px;height:128px;border-radius:50%;border:1px solid var(--steel);
+font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--ink);
+background:radial-gradient(circle at 36% 28%,#ffffff,#e3e5e7 44%,#b4b8bc 78%,#8c9095);
+box-shadow:0 10px 22px -10px rgba(0,0,0,.45),inset 0 1.5px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.12);
+transition:transform .12s ease,box-shadow .12s ease}
+#go:hover{box-shadow:0 13px 26px -10px rgba(0,0,0,.5),inset 0 1.5px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.12)}
+#go:active{transform:translateY(2px);box-shadow:0 5px 12px -8px rgba(0,0,0,.5),inset 0 1.5px 0 #fff,inset 0 -2px 6px rgba(0,0,0,.2)}
+#go:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#go[disabled]{opacity:.45;cursor:not-allowed}
+.sub{font-size:10.5px;letter-spacing:.1em;color:#a6a6a6}
+.notes{margin-top:34px;border-top:1px solid var(--hair);padding-top:16px}
+.notes p{font-size:11.5px;line-height:1.65;color:var(--body)}
+.notes p + p{margin-top:9px}
+footer{padding:20px 0 34px;font-size:11px;color:#a6a6a6;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+</style>
+<div class="wrap">
+  <div class="durs" id="durs" role="radiogroup">
+    <button class="dur" role="radio" data-min="0">&#8734;</button>
+    <button class="dur" role="radio" data-min="30" data-i18n="dur30"></button>
+    <button class="dur" role="radio" data-min="60" data-i18n="dur60"></button>
+    <button class="dur" role="radio" data-min="120" data-i18n="dur120"></button>
+    <button class="dur" role="radio" data-min="240" data-i18n="dur240"></button>
+    <button class="dur" role="radio" data-min="-1" data-i18n="custom"></button>
+  </div>
+  <div class="hair"></div>
+
+  <div class="custom" id="customWrap">
+    <input type="number" id="customMin" min="1" max="1440" step="5" value="90" aria-label="min">
+    <label for="customMin" data-i18n="unitMin"></label>
+  </div>
+
+  <p class="hint" id="hint"></p>
+
+  <div class="goWrap">
+    <button id="go"></button>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="notes">
+    <p id="tabNote" data-i18n="tabNote"></p>
+    <p data-i18n="extCta"></p>
+  </div>
+
+  <footer>
+    <span data-i18n="privacy"></span>
+    <span><a href="https://github.com/marianaisadesign-product/awake" id="repo" data-i18n="repo"></a></span>
+  </footer>
+</div>
+
+<script>
+const STR = {"en":{"tagline":"keep it awake","stateOff":"Not protected","stateOn":"Awake","hintOff":"Click the button to start","hintOnForever":"Stays on until you turn it off","hintOnTimed":"Releases itself when the time is up","labelActive":"active","labelRemaining":"remaining","durTitle":"For how long","durNone":"No limit","dur30":"30 min","dur60":"1 h","dur120":"2 h","dur240":"4 h","custom":"Custom","unitMin":"min","done":"Done","doneHint":"Time is up. Power settings are back to normal.","btnStart":"Start","btnStop":"Stop","paused":"Paused","pausedHint":"Come back to this tab to resume","tabNote":"Keep this tab visible — the browser releases the lock when you switch away, and takes it back when you return.","extCta":"Need the computer to keep working with the screen off? That takes the Chrome extension.","unsupported":"Browser not supported","unsupportedNote":"The Screen Wake Lock API needs Chrome or Edge 84+, Firefox 126+, Safari 16.4+, or Safari on iOS 18.4+.","privacy":"No sign-up, no accounts, no analytics.","repo":"Source on GitHub","_native":"English","_lang":"en"},"es":{"tagline":"que no se duerma","stateOff":"Sin proteger","stateOn":"Despierto","hintOff":"Pulsá el botón para empezar","hintOnForever":"Sigue así hasta que lo desactives","hintOnTimed":"Se libera solo al terminar el tiempo","labelActive":"activo","labelRemaining":"restante","durTitle":"Por cuánto tiempo","durNone":"Sin límite","dur30":"30 min","dur60":"1 h","dur120":"2 h","dur240":"4 h","custom":"Otro","unitMin":"min","done":"Listo","doneHint":"Se cumplió el tiempo. La energía volvió a su configuración normal.","btnStart":"Iniciar","btnStop":"Detener","paused":"En pausa","pausedHint":"Volvé a esta pestaña para reanudar","tabNote":"Dejá esta pestaña a la vista — el navegador suelta el bloqueo al cambiar de pestaña y lo recupera al volver.","extCta":"¿Necesitás que el equipo siga trabajando con la pantalla apagada? Eso lo hace la extensión de Chrome.","unsupported":"Navegador no compatible","unsupportedNote":"La Screen Wake Lock API necesita Chrome o Edge 84+, Firefox 126+, Safari 16.4+, o Safari en iOS 18.4+.","privacy":"Sin registro, sin cuentas, sin analytics.","repo":"Código en GitHub","_native":"Español","_lang":"es"},"ca":{"tagline":"que no s'adormi","stateOff":"Sense protegir","stateOn":"Despert","hintOff":"Prem el botó per començar","hintOnForever":"Continuarà així fins que el desactivis","hintOnTimed":"Es desactiva sol quan s'acabi el temps","labelActive":"actiu","labelRemaining":"restant","durTitle":"Durant quant de temps","durNone":"Sense límit","dur30":"30 min","dur60":"1 h","dur120":"2 h","dur240":"4 h","custom":"Altre","unitMin":"min","done":"Fet","doneHint":"S'ha acabat el temps. L'energia ha tornat a la configuració normal.","btnStart":"Inicia","btnStop":"Atura","paused":"En pausa","pausedHint":"Torna a aquesta pestanya per reprendre","tabNote":"Deixa aquesta pestanya a la vista — el navegador allibera el blocatge quan canvies de pestanya i el recupera en tornar.","extCta":"Necessites que l'ordinador continuï treballant amb la pantalla apagada? Això ho fa l'extensió de Chrome.","unsupported":"Navegador no compatible","unsupportedNote":"La Screen Wake Lock API necessita Chrome o Edge 84+, Firefox 126+, Safari 16.4+, o Safari a iOS 18.4+.","privacy":"Sense registre, sense comptes, sense analytics.","repo":"Codi a GitHub","_native":"Català","_lang":"ca"},"pt_BR":{"tagline":"não deixe dormir","stateOff":"Sem proteção","stateOn":"Acordado","hintOff":"Toque no botão para começar","hintOnForever":"Fica assim até você desligar","hintOnTimed":"Desliga sozinho quando o tempo acabar","labelActive":"ativo","labelRemaining":"restante","durTitle":"Por quanto tempo","durNone":"Sem limite","dur30":"30 min","dur60":"1 h","dur120":"2 h","dur240":"4 h","custom":"Outro","unitMin":"min","done":"Pronto","doneHint":"O tempo acabou. As configurações de energia voltaram ao normal.","btnStart":"Iniciar","btnStop":"Parar","paused":"Em pausa","pausedHint":"Volte a esta aba para retomar","tabNote":"Deixe esta aba visível — o navegador libera o bloqueio ao trocar de aba e o retoma ao voltar.","extCta":"Precisa que o computador continue trabalhando com a tela apagada? Isso é a extensão do Chrome.","unsupported":"Navegador não compatível","unsupportedNote":"A Screen Wake Lock API exige Chrome ou Edge 84+, Firefox 126+, Safari 16.4+ ou Safari no iOS 18.4+.","privacy":"Sem cadastro, sem contas, sem analytics.","repo":"Código no GitHub","_native":"Português","_lang":"pt-BR"},"fr":{"tagline":"gardez-le éveillé","stateOff":"Non protégé","stateOn":"Éveillé","hintOff":"Appuyez sur le bouton pour commencer","hintOnForever":"Reste actif jusqu'à ce que vous l'éteigniez","hintOnTimed":"Se désactive seul à la fin du délai","labelActive":"actif","labelRemaining":"restant","durTitle":"Pendant combien de temps","durNone":"Sans limite","dur30":"30 min","dur60":"1 h","dur120":"2 h","dur240":"4 h","custom":"Autre","unitMin":"min","done":"Terminé","doneHint":"Le délai est écoulé. Les réglages d'énergie sont revenus à la normale.","btnStart":"Démarrer","btnStop":"Arrêter","paused":"En pause","pausedHint":"Revenez à cet onglet pour reprendre","tabNote":"Gardez cet onglet visible — le navigateur libère le verrou quand vous changez d'onglet et le reprend au retour.","extCta":"Besoin que l'ordinateur continue de travailler écran éteint ? C'est le rôle de l'extension Chrome.","unsupported":"Navigateur non compatible","unsupportedNote":"L'API Screen Wake Lock requiert Chrome ou Edge 84+, Firefox 126+, Safari 16.4+, ou Safari sur iOS 18.4+.","privacy":"Sans inscription, sans compte, sans analytics.","repo":"Code sur GitHub","_native":"Français","_lang":"fr"},"de":{"tagline":"bleib wach","stateOff":"Nicht geschützt","stateOn":"Wach","hintOff":"Zum Starten auf den Knopf drücken","hintOnForever":"Bleibt an, bis du es ausschaltest","hintOnTimed":"Schaltet sich nach Ablauf der Zeit selbst ab","labelActive":"aktiv","labelRemaining":"übrig","durTitle":"Wie lange","durNone":"Ohne Limit","dur30":"30 Min","dur60":"1 Std","dur120":"2 Std","dur240":"4 Std","custom":"Eigene","unitMin":"Min","done":"Fertig","doneHint":"Die Zeit ist um. Die Energieeinstellungen sind wieder normal.","btnStart":"Starten","btnStop":"Stoppen","paused":"Pausiert","pausedHint":"Komm zu diesem Tab zurück, um fortzusetzen","tabNote":"Lass diesen Tab sichtbar — der Browser gibt die Sperre frei, wenn du wechselst, und holt sie beim Zurückkommen wieder.","extCta":"Soll der Rechner mit ausgeschaltetem Bildschirm weiterarbeiten? Das macht die Chrome-Erweiterung.","unsupported":"Browser nicht unterstützt","unsupportedNote":"Die Screen Wake Lock API braucht Chrome oder Edge 84+, Firefox 126+, Safari 16.4+ oder Safari unter iOS 18.4+.","privacy":"Keine Anmeldung, keine Konten, kein Analytics.","repo":"Code auf GitHub","_native":"Deutsch","_lang":"de"},"it":{"tagline":"tienilo sveglio","stateOff":"Non protetto","stateOn":"Sveglio","hintOff":"Premi il pulsante per iniziare","hintOnForever":"Resta attivo finché non lo spegni","hintOnTimed":"Si disattiva da solo allo scadere del tempo","labelActive":"attivo","labelRemaining":"rimanente","durTitle":"Per quanto tempo","durNone":"Senza limite","dur30":"30 min","dur60":"1 h","dur120":"2 h","dur240":"4 h","custom":"Altro","unitMin":"min","done":"Fatto","doneHint":"Il tempo è scaduto. Le impostazioni di energia sono tornate normali.","btnStart":"Avvia","btnStop":"Ferma","paused":"In pausa","pausedHint":"Torna a questa scheda per riprendere","tabNote":"Tieni questa scheda in vista — il browser rilascia il blocco quando cambi scheda e lo riprende al ritorno.","extCta":"Ti serve che il computer continui a lavorare con lo schermo spento? Lo fa l'estensione per Chrome.","unsupported":"Browser non supportato","unsupportedNote":"L'API Screen Wake Lock richiede Chrome o Edge 84+, Firefox 126+, Safari 16.4+ o Safari su iOS 18.4+.","privacy":"Nessuna registrazione, nessun account, nessun analytics.","repo":"Codice su GitHub","_native":"Italiano","_lang":"it"},"nl":{"tagline":"houd het wakker","stateOff":"Niet beschermd","stateOn":"Wakker","hintOff":"Druk op de knop om te starten","hintOnForever":"Blijft aan tot je het uitzet","hintOnTimed":"Schakelt zichzelf uit als de tijd om is","labelActive":"actief","labelRemaining":"resterend","durTitle":"Hoe lang","durNone":"Geen limiet","dur30":"30 min","dur60":"1 u","dur120":"2 u","dur240":"4 u","custom":"Anders","unitMin":"min","done":"Klaar","doneHint":"De tijd is om. De energie-instellingen zijn weer normaal.","btnStart":"Starten","btnStop":"Stoppen","paused":"Gepauzeerd","pausedHint":"Kom terug naar dit tabblad om door te gaan","tabNote":"Houd dit tabblad in beeld — de browser laat de vergrendeling los als je wegschakelt en neemt die weer over als je terugkomt.","extCta":"Moet de computer doorwerken met het scherm uit? Daarvoor is de Chrome-extensie.","unsupported":"Browser niet ondersteund","unsupportedNote":"De Screen Wake Lock API vereist Chrome of Edge 84+, Firefox 126+, Safari 16.4+ of Safari op iOS 18.4+.","privacy":"Geen aanmelding, geen accounts, geen analytics.","repo":"Code op GitHub","_native":"Nederlands","_lang":"nl"},"ja":{"tagline":"スリープさせない","stateOff":"オフ","stateOn":"スリープ防止中","hintOff":"ボタンを押して開始","hintOnForever":"オフにするまで続きます","hintOnTimed":"時間が経つと自動で解除されます","labelActive":"経過","labelRemaining":"残り","durTitle":"どのくらいの時間","durNone":"無制限","dur30":"30分","dur60":"1時間","dur120":"2時間","dur240":"4時間","custom":"指定","unitMin":"分","done":"完了","doneHint":"時間になりました。電源設定は通常に戻りました。","btnStart":"開始","btnStop":"停止","paused":"一時停止","pausedHint":"このタブに戻ると再開します","tabNote":"このタブを表示したままにしてください。タブを切り替えるとロックは解除され、戻ると再取得されます。","extCta":"画面を消したままパソコンを動かし続けたい場合は Chrome 拡張機能をご利用ください。","unsupported":"このブラウザは非対応です","unsupportedNote":"Screen Wake Lock API には Chrome / Edge 84 以降、Firefox 126 以降、Safari 16.4 以降、iOS の Safari 18.4 以降が必要です。","privacy":"登録不要、アカウント不要、解析なし。","repo":"GitHub でソースを見る","_native":"日本語","_lang":"ja"},"zh_CN":{"tagline":"别让它睡着","stateOff":"未启用","stateOn":"保持唤醒","hintOff":"点击按钮开始","hintOnForever":"会一直保持，直到你关闭","hintOnTimed":"时间到后自动关闭","labelActive":"已运行","labelRemaining":"剩余","durTitle":"持续多久","durNone":"不限时","dur30":"30 分钟","dur60":"1 小时","dur120":"2 小时","dur240":"4 小时","custom":"自定义","unitMin":"分钟","done":"已完成","doneHint":"时间已到，电源设置已恢复正常。","btnStart":"开始","btnStop":"停止","paused":"已暂停","pausedHint":"返回此标签页即可继续","tabNote":"请保持此标签页可见 — 切换标签页时浏览器会释放锁定，返回后自动恢复。","extCta":"想在关闭屏幕的情况下让电脑继续工作？那需要 Chrome 扩展。","unsupported":"浏览器不支持","unsupportedNote":"Screen Wake Lock API 需要 Chrome 或 Edge 84+、Firefox 126+、Safari 16.4+，或 iOS 上的 Safari 18.4+。","privacy":"无需注册，没有账户，没有统计。","repo":"GitHub 源码","_native":"简体中文","_lang":"zh-CN"},"ko":{"tagline":"잠들지 않게","stateOff":"꺼짐","stateOn":"깨어 있음","hintOff":"버튼을 눌러 시작하세요","hintOnForever":"될 때까지 유지됩니다","hintOnTimed":"시간이 끝나면 자동으로 해제됩니다","labelActive":"경과","labelRemaining":"남음","durTitle":"얼마나 오래","durNone":"제한 없음","dur30":"30분","dur60":"1시간","dur120":"2시간","dur240":"4시간","custom":"직접 입력","unitMin":"분","done":"완료","doneHint":"시간이 끝났습니다. 전원 설정이 정상으로 돌아왔습니다.","btnStart":"시작","btnStop":"중지","paused":"일시 중지","pausedHint":"이 탭으로 돌아오면 다시 시작됩니다","tabNote":"이 탭을 화면에 두세요 — 탭을 바꾸면 잠금이 해제되고, 돌아오면 다시 설정됩니다.","extCta":"화면을 끔 상태로 코퓨터가 계속 작업해야 하나요? 그건 Chrome 확장 프로그램이 합니다.","unsupported":"지원되지 않는 보우젓기","unsupportedNote":"Screen Wake Lock API는 Chrome 또는 Edge 84 이상, Firefox 126 이상, Safari 16.4 이상, iOS Safari 18.4 이상이 필요합니다.","privacy":"가입 없음, 계정 없음, 분석 없음.","repo":"GitHub 소스","_native":"한국어","_lang":"ko"},"ru":{"tagline":"не дай заснуть","stateOff":"Не защищено","stateOn":"Не спит","hintOff":"Нажмите кнопку, чтобы начать","hintOnForever":"Будет работать, пока не выключите","hintOnTimed":"Отключится само, когда время закончится","labelActive":"активно","labelRemaining":"осталось","durTitle":"На сколько времени","durNone":"Без ограничения","dur30":"30 мин","dur60":"1 ч","dur120":"2 ч","dur240":"4 ч","custom":"Другое","unitMin":"мин","done":"Готово","doneHint":"Время вышло. Настройки питания вернулись к обычным.","btnStart":"Запустить","btnStop":"Остановить","paused":"Пауза","pausedHint":"Вернитесь на эту вкладку, чтобы продолжить","tabNote":"Держите эту вкладку на виду — при переключении браузер снимает блокировку и возвращает её после возврата.","extCta":"Нужно, чтобы компьютер работал с выключенным экраном? Это умеет расширение для Chrome.","unsupported":"Браузер не поддерживается","unsupportedNote":"Screen Wake Lock API требует Chrome или Edge 84+, Firefox 126+, Safari 16.4+ либо Safari в iOS 18.4+.","privacy":"Без регистрации, без аккаунтов, без аналитики.","repo":"Код на GitHub","_native":"Русский","_lang":"ru"}};
+
+(function(){
+  var LOCALES = Object.keys(STR);
+  var CIRC = 948.8;
+  var el = function(id){ return document.getElementById(id); };
+  var lang = 'en', S = STR.en;
+
+  function normalize(tag){
+    var low = String(tag || '').replace('_','-').toLowerCase();
+    if (low.indexOf('pt') === 0) return 'pt_BR';
+    if (low.indexOf('zh') === 0) return 'zh_CN';
+    var two = low.split('-')[0];
+    return LOCALES.indexOf(two) >= 0 ? two : null;
+  }
+  function detect(){
+    var saved = null;
+    try { saved = localStorage.getItem('awake.lang'); } catch(e){}
+    if (saved && STR[saved]) return saved;
+    var list = navigator.languages || [navigator.language];
+    for (var i = 0; i < list.length; i++){
+      var hit = normalize(list[i]);
+      if (hit) return hit;
+    }
+    return 'en';
+  }
+  function setLang(next){
+    lang = STR[next] ? next : 'en';
+    S = STR[lang];
+    document.documentElement.lang = S._lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(node){
+      node.textContent = S[node.dataset.i18n] || '';
+    });
+    el('lang').value = lang;
+    try { localStorage.setItem('awake.lang', lang); } catch(e){}
+    paint();
+  }
+
+  var sel = el('lang');
+  LOCALES.forEach(function(code){
+    var o = document.createElement('option');
+    o.value = code; o.textContent = STR[code]._native;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', function(){ setLang(sel.value); });
+
+  var supported = 'wakeLock' in navigator && navigator.wakeLock && navigator.wakeLock.request;
+  var lock = null, on = false, limitMin = 0, startedAt = 0, endsAt = 0, finished = false, tick = null;
+
+  var fav = document.createElement('link');
+  fav.rel = 'icon';
+  document.head.appendChild(fav);
+  function favicon(active){
+    try {
+      var c = document.createElement('canvas'); c.width = c.height = 64;
+      var x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0,0,64,64);
+      x.strokeStyle = active ? '#000' : '#c9c9c9';
+      x.lineWidth = 5;
+      x.beginPath(); x.arc(32,32,23,0,6.284); x.stroke();
+      if (active){ x.fillStyle = '#000'; x.beginPath(); x.arc(32,9,5,0,6.284); x.fill(); }
+      fav.href = c.toDataURL('image/png');
+    } catch(e){}
+  }
+
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function fmt(ms){
+    var s = Math.max(0, Math.round(ms/1000));
+    var h = Math.floor(s/3600), m = Math.floor(s%3600/60), r = s%60;
+    return h ? h+':'+pad(m)+':'+pad(r) : m+':'+pad(r);
+  }
+  function isPreset(v){ return [0,30,60,120,240].indexOf(v) >= 0; }
+
+  // El arco muestra la fraccion restante; sin limite se dibuja entero.
+  function arc(fraction){
+    el('arc').setAttribute('stroke-dashoffset', String(CIRC * (1 - Math.max(0, Math.min(1, fraction)))));
+  }
+
+  function paintControls(){
+    var custom = !isPreset(limitMin);
+    document.querySelectorAll('#durs .dur').forEach(function(b){
+      var v = Number(b.dataset.min);
+      b.setAttribute('aria-checked', (custom ? v === -1 : v === limitMin) ? 'true' : 'false');
+    });
+    el('customWrap').classList.toggle('show', custom);
+    if (custom && document.activeElement !== el('customMin')) el('customMin').value = limitMin;
+  }
+
+  function paint(){
+    paintControls();
+    favicon(on);
+    el('go').textContent = S[on ? 'btnStop' : 'btnStart'];
+
+    if (!supported){
+      el('big').textContent = '--:--';
+      el('cap').textContent = S.unsupported;
+      el('hint').textContent = '';
+      el('tabNote').textContent = S.unsupportedNote;
+      el('sub').textContent = '';
+      el('go').disabled = true;
+      arc(0);
+      return;
+    }
+
+    var held = on && lock && !lock.released;
+    el('sub').textContent = on ? '' : S.hintOff;
+
+    if (on){
+      if (endsAt){
+        var left = endsAt - Date.now();
+        el('big').textContent = fmt(left);
+        el('cap').textContent = S.labelRemaining;
+        arc(left / (limitMin * 60000));
+      } else {
+        el('big').textContent = fmt(Date.now() - startedAt);
+        el('cap').textContent = S.labelActive;
+        arc(1);
+      }
+      el('hint').textContent = held ? S[endsAt ? 'hintOnTimed' : 'hintOnForever'] : S.pausedHint;
+      document.title = (held ? '● ' : '○ ') + 'Awake';
+    } else if (finished){
+      el('big').textContent = '0:00';
+      el('cap').textContent = S.done;
+      el('hint').textContent = S.doneHint;
+      arc(0);
+      document.title = 'Awake';
+    } else {
+      el('big').textContent = limitMin ? fmt(limitMin*60000) : '0:00';
+      el('cap').textContent = S.stateOff;
+      el('hint').textContent = '';
+      arc(0);
+      document.title = 'Awake';
+    }
+  }
+
+  function loop(){
+    if (!on) return;
+    if (endsAt && Date.now() >= endsAt){ stop(true); return; }
+    paint();
+  }
+
+  async function acquire(){
+    try {
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', paint);
+      return true;
+    } catch(e){ lock = null; return false; }
+  }
+
+  async function start(){
+    if (!supported) return;
+    finished = false;
+    if (!(await acquire())){
+      el('cap').textContent = S.unsupported;
+      el('hint').textContent = S.unsupportedNote;
+      return;
+    }
+    on = true;
+    startedAt = Date.now();
+    endsAt = limitMin > 0 ? startedAt + limitMin*60000 : 0;
+    clearInterval(tick); tick = setInterval(loop, 500);
+    paint();
+  }
+
+  function stop(done){
+    on = false; finished = !!done;
+    clearInterval(tick); tick = null;
+    if (lock && !lock.released){ try { lock.release(); } catch(e){} }
+    lock = null;
+    paint();
+  }
+
+  el('go').addEventListener('click', function(){ on ? stop(false) : start(); });
+
+  el('durs').addEventListener('click', function(e){
+    var b = e.target.closest('.dur');
+    if (!b) return;
+    var v = Number(b.dataset.min);
+    limitMin = v === -1 ? Math.max(1, Number(el('customMin').value) || 90) : v;
+    if (on){ startedAt = Date.now(); endsAt = limitMin > 0 ? startedAt + limitMin*60000 : 0; }
+    finished = false;
+    paint();
+    if (v === -1) el('customMin').focus();
+  });
+
+  el('customMin').addEventListener('input', function(){
+    var input = el('customMin');
+    var v = Math.min(1440, Math.max(1, Math.round(Number(input.value) || 0)));
+    limitMin = v;
+    if (on){ startedAt = Date.now(); endsAt = startedAt + v*60000; }
+    finished = false;
+    paint();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.code === 'Space' || e.key === ' '){ e.preventDefault(); on ? stop(false) : start(); }
+  });
+
+  document.addEventListener('visibilitychange', async function(){
+    if (on && document.visibilityState === 'visible' && (!lock || lock.released)) await acquire();
+    paint();
+  });
+
+  setLang(detect());
+})();
+</script>
+</body>
+</html>

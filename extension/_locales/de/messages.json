@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Verhindere, dass Bildschirm oder Rechner einschlafen. Ein Schalter, zwei Stufen, kein Tracking."
+  },
+  "tagline": {
+    "message": "bleib wach"
+  },
+  "stateOff": {
+    "message": "Nicht geschützt"
+  },
+  "stateOn": {
+    "message": "Wach"
+  },
+  "hintOff": {
+    "message": "Zum Starten auf den Knopf drücken"
+  },
+  "hintOnForever": {
+    "message": "Bleibt an, bis du es ausschaltest"
+  },
+  "hintOnTimed": {
+    "message": "Schaltet sich nach Ablauf der Zeit selbst ab"
+  },
+  "labelActive": {
+    "message": "aktiv"
+  },
+  "labelRemaining": {
+    "message": "übrig"
+  },
+  "levelsTitle": {
+    "message": "Was wach bleiben soll"
+  },
+  "levelDisplay": {
+    "message": "Bildschirm + Rechner"
+  },
+  "levelSystem": {
+    "message": "Nur der Rechner"
+  },
+  "levelDisplayDesc": {
+    "message": "Der Bildschirm bleibt an und nichts schläft ein. Zum Lesen, Präsentieren oder Verfolgen eines Fortschrittsbalkens."
+  },
+  "levelSystemDesc": {
+    "message": "Der Bildschirm darf ausgehen, während der Rechner weiterarbeitet. Für Renderings, Exporte und lange Uploads."
+  },
+  "durTitle": {
+    "message": "Wie lange"
+  },
+  "durNone": {
+    "message": "Ohne Limit"
+  },
+  "dur30": {
+    "message": "30 Min"
+  },
+  "dur60": {
+    "message": "1 Std"
+  },
+  "dur120": {
+    "message": "2 Std"
+  },
+  "dur240": {
+    "message": "4 Std"
+  },
+  "done": {
+    "message": "Fertig"
+  },
+  "doneHint": {
+    "message": "Die Zeit ist um. Die Energieeinstellungen sind wieder normal."
+  },
+  "lidNote": {
+    "message": "Wird der Laptopdeckel geschlossen, geht der Rechner trotzdem in den Ruhezustand — diese Grenze kommt von Chrome, nicht von Awake."
+  },
+  "btnStart": {
+    "message": "Starten"
+  },
+  "btnStop": {
+    "message": "Stoppen"
+  },
+  "custom": {
+    "message": "Eigene"
+  },
+  "unitMin": {
+    "message": "Min"
+  }
+}

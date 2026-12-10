@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Evite que a tela ou o computador entrem em suspensão. Um botão, dois níveis, sem rastreamento."
+  },
+  "tagline": {
+    "message": "não deixe dormir"
+  },
+  "stateOff": {
+    "message": "Sem proteção"
+  },
+  "stateOn": {
+    "message": "Acordado"
+  },
+  "hintOff": {
+    "message": "Toque no botão para começar"
+  },
+  "hintOnForever": {
+    "message": "Fica assim até você desligar"
+  },
+  "hintOnTimed": {
+    "message": "Desliga sozinho quando o tempo acabar"
+  },
+  "labelActive": {
+    "message": "ativo"
+  },
+  "labelRemaining": {
+    "message": "restante"
+  },
+  "levelsTitle": {
+    "message": "O que manter acordado"
+  },
+  "levelDisplay": {
+    "message": "Tela + computador"
+  },
+  "levelSystem": {
+    "message": "Só o computador"
+  },
+  "levelDisplayDesc": {
+    "message": "A tela fica ligada e nada entra em suspensão. Para ler, apresentar ou acompanhar uma barra de progresso."
+  },
+  "levelSystemDesc": {
+    "message": "A tela pode apagar e o computador continua trabalhando. Para renders, exportações e uploads longos."
+  },
+  "durTitle": {
+    "message": "Por quanto tempo"
+  },
+  "durNone": {
+    "message": "Sem limite"
+  },
+  "dur30": {
+    "message": "30 min"
+  },
+  "dur60": {
+    "message": "1 h"
+  },
+  "dur120": {
+    "message": "2 h"
+  },
+  "dur240": {
+    "message": "4 h"
+  },
+  "done": {
+    "message": "Pronto"
+  },
+  "doneHint": {
+    "message": "O tempo acabou. As configurações de energia voltaram ao normal."
+  },
+  "lidNote": {
+    "message": "Fechar a tampa do notebook suspende o computador de qualquer forma — esse limite é do Chrome, não do Awake."
+  },
+  "btnStart": {
+    "message": "Iniciar"
+  },
+  "btnStop": {
+    "message": "Parar"
+  },
+  "custom": {
+    "message": "Outro"
+  },
+  "unitMin": {
+    "message": "min"
+  }
+}

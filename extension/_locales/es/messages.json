@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Evitá que se duerma la pantalla o el equipo. Un botón, dos niveles de energía, sin tracking."
+  },
+  "tagline": {
+    "message": "que no se duerma"
+  },
+  "stateOff": {
+    "message": "Sin proteger"
+  },
+  "stateOn": {
+    "message": "Despierto"
+  },
+  "hintOff": {
+    "message": "Pulsá el botón para empezar"
+  },
+  "hintOnForever": {
+    "message": "Sigue así hasta que lo desactives"
+  },
+  "hintOnTimed": {
+    "message": "Se libera solo al terminar el tiempo"
+  },
+  "labelActive": {
+    "message": "activo"
+  },
+  "labelRemaining": {
+    "message": "restante"
+  },
+  "levelsTitle": {
+    "message": "Qué mantener despierto"
+  },
+  "levelDisplay": {
+    "message": "Pantalla + equipo"
+  },
+  "levelSystem": {
+    "message": "Solo el equipo"
+  },
+  "levelDisplayDesc": {
+    "message": "La pantalla queda encendida y nada se duerme. Para leer, presentar o mirar una barra de progreso."
+  },
+  "levelSystemDesc": {
+    "message": "La pantalla puede apagarse y el equipo sigue trabajando. Para renders, exports y subidas largas."
+  },
+  "durTitle": {
+    "message": "Por cuánto tiempo"
+  },
+  "durNone": {
+    "message": "Sin límite"
+  },
+  "dur30": {
+    "message": "30 min"
+  },
+  "dur60": {
+    "message": "1 h"
+  },
+  "dur120": {
+    "message": "2 h"
+  },
+  "dur240": {
+    "message": "4 h"
+  },
+  "done": {
+    "message": "Listo"
+  },
+  "doneHint": {
+    "message": "Se cumplió el tiempo. La energía volvió a su configuración normal."
+  },
+  "lidNote": {
+    "message": "Cerrar la tapa del portátil suspende el equipo igual — ese límite es de Chrome, no de Awake."
+  },
+  "btnStart": {
+    "message": "Iniciar"
+  },
+  "btnStop": {
+    "message": "Detener"
+  },
+  "custom": {
+    "message": "Otro"
+  },
+  "unitMin": {
+    "message": "min"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Voorkom dat je scherm of computer in slaapstand gaat. Eén knop, twee niveaus, geen tracking."
+  },
+  "tagline": {
+    "message": "houd het wakker"
+  },
+  "stateOff": {
+    "message": "Niet beschermd"
+  },
+  "stateOn": {
+    "message": "Wakker"
+  },
+  "hintOff": {
+    "message": "Druk op de knop om te starten"
+  },
+  "hintOnForever": {
+    "message": "Blijft aan tot je het uitzet"
+  },
+  "hintOnTimed": {
+    "message": "Schakelt zichzelf uit als de tijd om is"
+  },
+  "labelActive": {
+    "message": "actief"
+  },
+  "labelRemaining": {
+    "message": "resterend"
+  },
+  "levelsTitle": {
+    "message": "Wat wakker blijft"
+  },
+  "levelDisplay": {
+    "message": "Scherm + computer"
+  },
+  "levelSystem": {
+    "message": "Alleen de computer"
+  },
+  "levelDisplayDesc": {
+    "message": "Het scherm blijft aan en niets gaat in slaapstand. Om te lezen, presenteren of een voortgangsbalk te volgen."
+  },
+  "levelSystemDesc": {
+    "message": "Het scherm mag uitgaan terwijl de computer doorwerkt. Voor renders, exports en lange uploads."
+  },
+  "durTitle": {
+    "message": "Hoe lang"
+  },
+  "durNone": {
+    "message": "Geen limiet"
+  },
+  "dur30": {
+    "message": "30 min"
+  },
+  "dur60": {
+    "message": "1 u"
+  },
+  "dur120": {
+    "message": "2 u"
+  },
+  "dur240": {
+    "message": "4 u"
+  },
+  "done": {
+    "message": "Klaar"
+  },
+  "doneHint": {
+    "message": "De tijd is om. De energie-instellingen zijn weer normaal."
+  },
+  "lidNote": {
+    "message": "Het sluiten van de laptopklep zet de computer toch in slaapstand — die grens komt van Chrome, niet van Awake."
+  },
+  "btnStart": {
+    "message": "Starten"
+  },
+  "btnStop": {
+    "message": "Stoppen"
+  },
+  "custom": {
+    "message": "Anders"
+  },
+  "unitMin": {
+    "message": "min"
+  }
+}

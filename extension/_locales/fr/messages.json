@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Empêchez votre écran ou votre ordinateur de se mettre en veille. Un bouton, deux niveaux, sans suivi."
+  },
+  "tagline": {
+    "message": "gardez-le éveillé"
+  },
+  "stateOff": {
+    "message": "Non protégé"
+  },
+  "stateOn": {
+    "message": "Éveillé"
+  },
+  "hintOff": {
+    "message": "Appuyez sur le bouton pour commencer"
+  },
+  "hintOnForever": {
+    "message": "Reste actif jusqu'à ce que vous l'éteigniez"
+  },
+  "hintOnTimed": {
+    "message": "Se désactive seul à la fin du délai"
+  },
+  "labelActive": {
+    "message": "actif"
+  },
+  "labelRemaining": {
+    "message": "restant"
+  },
+  "levelsTitle": {
+    "message": "Que garder éveillé"
+  },
+  "levelDisplay": {
+    "message": "Écran + ordinateur"
+  },
+  "levelSystem": {
+    "message": "Ordinateur seul"
+  },
+  "levelDisplayDesc": {
+    "message": "L'écran reste allumé et rien ne se met en veille. Pour lire, présenter ou suivre une barre de progression."
+  },
+  "levelSystemDesc": {
+    "message": "L'écran peut s'éteindre pendant que l'ordinateur continue de travailler. Pour les rendus, exports et longs téléversements."
+  },
+  "durTitle": {
+    "message": "Pendant combien de temps"
+  },
+  "durNone": {
+    "message": "Sans limite"
+  },
+  "dur30": {
+    "message": "30 min"
+  },
+  "dur60": {
+    "message": "1 h"
+  },
+  "dur120": {
+    "message": "2 h"
+  },
+  "dur240": {
+    "message": "4 h"
+  },
+  "done": {
+    "message": "Terminé"
+  },
+  "doneHint": {
+    "message": "Le délai est écoulé. Les réglages d'énergie sont revenus à la normale."
+  },
+  "lidNote": {
+    "message": "Fermer le capot d'un portable met tout de même l'ordinateur en veille — cette limite vient de Chrome, pas d'Awake."
+  },
+  "btnStart": {
+    "message": "Démarrer"
+  },
+  "btnStop": {
+    "message": "Arrêter"
+  },
+  "custom": {
+    "message": "Autre"
+  },
+  "unitMin": {
+    "message": "min"
+  }
+}

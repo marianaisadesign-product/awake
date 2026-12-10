@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Stop your screen or your computer from sleeping. One switch, two power levels, no tracking."
+  },
+  "tagline": {
+    "message": "keep it awake"
+  },
+  "stateOff": {
+    "message": "Not protected"
+  },
+  "stateOn": {
+    "message": "Awake"
+  },
+  "hintOff": {
+    "message": "Click the button to start"
+  },
+  "hintOnForever": {
+    "message": "Stays on until you turn it off"
+  },
+  "hintOnTimed": {
+    "message": "Releases itself when the time is up"
+  },
+  "labelActive": {
+    "message": "active"
+  },
+  "labelRemaining": {
+    "message": "remaining"
+  },
+  "levelsTitle": {
+    "message": "What to keep awake"
+  },
+  "levelDisplay": {
+    "message": "Screen + computer"
+  },
+  "levelSystem": {
+    "message": "Computer only"
+  },
+  "levelDisplayDesc": {
+    "message": "The screen stays on and nothing sleeps. For reading, presenting or watching a progress bar."
+  },
+  "levelSystemDesc": {
+    "message": "The screen can turn off while the computer keeps working. For renders, exports and long uploads."
+  },
+  "durTitle": {
+    "message": "For how long"
+  },
+  "durNone": {
+    "message": "No limit"
+  },
+  "dur30": {
+    "message": "30 min"
+  },
+  "dur60": {
+    "message": "1 h"
+  },
+  "dur120": {
+    "message": "2 h"
+  },
+  "dur240": {
+    "message": "4 h"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "doneHint": {
+    "message": "Time is up. Power settings are back to normal."
+  },
+  "lidNote": {
+    "message": "Closing a laptop lid still suspends the computer — that limit comes from Chrome, not from Awake."
+  },
+  "btnStart": {
+    "message": "Start"
+  },
+  "btnStop": {
+    "message": "Stop"
+  },
+  "custom": {
+    "message": "Custom"
+  },
+  "unitMin": {
+    "message": "min"
+  }
+}

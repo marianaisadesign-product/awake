@@ -1,0 +1,86 @@
+{
+  "appName": {
+    "message": "Awake"
+  },
+  "appDesc": {
+    "message": "Не давайте экрану или компьютеру заснуть. Одна кнопка, два уровня, без слежки."
+  },
+  "tagline": {
+    "message": "не дай заснуть"
+  },
+  "stateOff": {
+    "message": "Не защищено"
+  },
+  "stateOn": {
+    "message": "Не спит"
+  },
+  "hintOff": {
+    "message": "Нажмите кнопку, чтобы начать"
+  },
+  "hintOnForever": {
+    "message": "Будет работать, пока не выключите"
+  },
+  "hintOnTimed": {
+    "message": "Отключится само, когда время закончится"
+  },
+  "labelActive": {
+    "message": "активно"
+  },
+  "labelRemaining": {
+    "message": "осталось"
+  },
+  "levelsTitle": {
+    "message": "Что держать активным"
+  },
+  "levelDisplay": {
+    "message": "Экран и компьютер"
+  },
+  "levelSystem": {
+    "message": "Только компьютер"
+  },
+  "levelDisplayDesc": {
+    "message": "Экран остаётся включённым, ничего не засыпает. Для чтения, презентаций и наблюдения за прогрессом."
+  },
+  "levelSystemDesc": {
+    "message": "Экран может погаснуть, а компьютер продолжит работу. Для рендера, экспорта и длительных загрузок."
+  },
+  "durTitle": {
+    "message": "На сколько времени"
+  },
+  "durNone": {
+    "message": "Без ограничения"
+  },
+  "dur30": {
+    "message": "30 мин"
+  },
+  "dur60": {
+    "message": "1 ч"
+  },
+  "dur120": {
+    "message": "2 ч"
+  },
+  "dur240": {
+    "message": "4 ч"
+  },
+  "done": {
+    "message": "Готово"
+  },
+  "doneHint": {
+    "message": "Время вышло. Настройки питания вернулись к обычным."
+  },
+  "lidNote": {
+    "message": "Если закрыть крышку ноутбука, компьютер всё равно уснёт — это ограничение Chrome, а не Awake."
+  },
+  "btnStart": {
+    "message": "Запустить"
+  },
+  "btnStop": {
+    "message": "Остановить"
+  },
+  "custom": {
+    "message": "Другое"
+  },
+  "unitMin": {
+    "message": "мин"
+  }
+}
