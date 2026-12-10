@@ -3,7 +3,7 @@
     "message": "Awake"
   },
   "appDesc": {
-    "message": "화면이나 코퓨터가 절전 모드로 들어가지 않게 합니다. 버튼 하나, 단계 둘, 추적 없음."
+    "message": "화면이나 컴퓨터가 절전 모드로 들어가지 않게 합니다. 버튼 하나, 단계 둘, 추적 없음."
   },
   "tagline": {
     "message": "잠들지 않게"
@@ -18,7 +18,7 @@
     "message": "버튼을 눌러 시작하세요"
   },
   "hintOnForever": {
-    "message": "될 때까지 유지됩니다"
+    "message": "끌 때까지 유지됩니다"
   },
   "hintOnTimed": {
     "message": "시간이 끝나면 자동으로 해제됩니다"
@@ -33,16 +33,16 @@
     "message": "무엇을 깨워 둘까요"
   },
   "levelDisplay": {
-    "message": "화면 + 코퓨터"
+    "message": "화면 + 컴퓨터"
   },
   "levelSystem": {
-    "message": "코퓨터만"
+    "message": "컴퓨터만"
   },
   "levelDisplayDesc": {
     "message": "화면이 켜진 상태로 유지되고 아무것도 절전되지 않습니다. 읽기, 발표, 진행률 확인에 좋습니다."
   },
   "levelSystemDesc": {
-    "message": "화면은 꺼져도 코퓨터는 계속 작업합니다. 렌더링, 내보내기, 장시간 업로드에 좋습니다."
+    "message": "화면은 꺼져도 컴퓨터는 계속 작업합니다. 렌더링, 내보내기, 장시간 업로드에 좋습니다."
   },
   "durTitle": {
     "message": "얼마나 오래"
@@ -69,7 +69,7 @@
     "message": "시간이 끝났습니다. 전원 설정이 정상으로 돌아왔습니다."
   },
   "lidNote": {
-    "message": "노트북 덮개를 닫으면 코퓨터는 그대로 절전됩니다. Chrome의 제한이며 Awake의 버그가 아닙니다."
+    "message": "노트북 덮개를 닫으면 컴퓨터는 그대로 절전됩니다. Chrome의 제한이며 Awake의 버그가 아닙니다."
   },
   "btnStart": {
     "message": "시작"
