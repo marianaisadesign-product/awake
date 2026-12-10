@@ -112,7 +112,7 @@ Honours `prefers-reduced-motion`. No external requests beyond one Google font.
 
 ## Privacy
 
-The extension requests `power`, `storage` and `alarms` — and **no host permissions at all**, so it cannot read, see or touch any page you visit. The web version stores one thing, your language choice, in `localStorage`. There is no analytics, no account and no server. The manifest is right there if you would rather check than take my word.
+The extension requests `power`, `storage` and `alarms` — and **no host permissions at all**, so it cannot read, see or touch any page you visit. The web version stores one thing, your language choice, in `localStorage`. There is no analytics, no account and no server. The manifest is right there if you would rather check than take my word. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ## Credits
 
